@@ -17,36 +17,51 @@ import type {
 
 export namespace KouhouBriefing {
   export type PropertyKeys =
-    | 'announcementRef'
-    | 'briefingTimestamp'
+    | 'briefingId'
+    | 'briefingText'
+    | 'canonicalTargetId'
+    | 'clusterId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'framingTechniqueCount'
     | 'governanceStatus'
-    | 'issuingActorDid'
-    | 'topicClusterId'
+    | 'ingestedAt'
+    | 'isIngested'
+    | 'issuingAgency'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentCluster: $SingleLinkAccessor<TopicCluster>;
+    readonly cluster: $SingleLinkAccessor<TopicCluster>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnnouncementRef'
+     *   display name: 'BriefingId'
      */
-    readonly announcementRef: $PropType['string'] | undefined;
+    readonly briefingId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'BriefingTimestamp'
+     *   display name: 'BriefingText'
      */
-    readonly briefingTimestamp: $PropType['timestamp'] | undefined;
+    readonly briefingText: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClusterId'
+     */
+    readonly clusterId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,21 +77,9 @@ export namespace KouhouBriefing {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FramingTechniqueCount'
-     */
-    readonly framingTechniqueCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +89,33 @@ export namespace KouhouBriefing {
     /**
      *   property status: active
      *
-     *   display name: 'IssuingActorDid'
+     *   display name: 'IngestedAt'
      */
-    readonly issuingActorDid: $PropType['string'] | undefined;
+    readonly ingestedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TopicClusterId'
+     *   display name: 'IsIngested'
      */
-    readonly topicClusterId: $PropType['string'] | undefined;
+    readonly isIngested: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IssuingAgency'
+     */
+    readonly issuingAgency: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface KouhouBriefing extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'KouhouBriefing';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'briefingId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: KouhouBriefing.ObjectSet;
     props: KouhouBriefing.Props;
     linksType: KouhouBriefing.Links;
     strictProps: KouhouBriefing.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'briefingId';
     apiName: 'KouhouBriefing';
-    description: 'A briefing document issued by a public-information actor regarding an official announcement.';
+    description: 'An official government briefing ingested as a comparison source for narrative-framing observation.';
     displayName: 'Kouhou Briefing';
     icon: {
       type: 'blueprint';
@@ -146,30 +167,42 @@ export interface KouhouBriefing extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentCluster: $ObjectMetadata.Link<TopicCluster, false>;
+      cluster: $ObjectMetadata.Link<TopicCluster, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'briefingId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnnouncementRef'
+       *   display name: 'BriefingId'
        */
-      announcementRef: $PropertyDef<'string', 'nullable', 'single'>;
+      briefingId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BriefingTimestamp'
+       *   display name: 'BriefingText'
        */
-      briefingTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      briefingText: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClusterId'
+       */
+      clusterId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,21 +218,9 @@ export interface KouhouBriefing extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FramingTechniqueCount'
-       */
-      framingTechniqueCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +230,33 @@ export interface KouhouBriefing extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuingActorDid'
+       *   display name: 'IngestedAt'
        */
-      issuingActorDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ingestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TopicClusterId'
+       *   display name: 'IsIngested'
        */
-      topicClusterId: $PropertyDef<'string', 'nullable', 'single'>;
+      isIngested: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IssuingAgency'
+       */
+      issuingAgency: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface KouhouBriefing extends $ObjectTypeDefinition {
     };
     rid: 'ri.KouhouBriefing';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'briefingId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const KouhouBriefing = {
   type: 'object',
   apiName: 'KouhouBriefing',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'briefingId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.KouhouBriefing',

@@ -12,9 +12,11 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   FrameObservation,
+  RepositoryAnchor,
   GovernorPhase,
   KawarabanMirror,
   KouhouBriefing,
+  SekaiShushuDomain,
   PublisherRecord,
   TopicCluster,
 } from './ontology/objects.js';

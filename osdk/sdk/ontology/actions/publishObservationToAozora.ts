@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishObservationToAozora {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorDid: {
-      displayName: 'ActorDid';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -29,12 +29,6 @@ export namespace publishObservationToAozora {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -50,20 +44,44 @@ export namespace publishObservationToAozora {
     observationId: {
       displayName: 'ObservationId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    publishStatus: {
-      displayName: 'PublishStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    publishTimestamp: {
-      displayName: 'PublishTimestamp';
+    phaseId: {
+      displayName: 'PhaseId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    publicationId: {
+      displayName: 'PublicationId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    publicationStatus: {
+      displayName: 'PublicationStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    publishedAt: {
+      displayName: 'PublishedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     targetCollection: {
       displayName: 'TargetCollection';
@@ -86,26 +104,32 @@ export namespace publishObservationToAozora {
   };
 
   /**
-   * Publishes a completed frame observation to the app-aozora collection com.etzhayyim.apps.mikurabe.frameObservation.
+   * Executes publication of a validated frame observation to the app-aozora collection.
    */
   export interface Params {
-    readonly actorDid?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly observationId: ActionParam.PrimitiveType<'string'>;
+    readonly observationId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly publishStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly publishTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly phaseId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly publicationId: ActionParam.PrimitiveType<'string'>;
+
+    readonly publicationStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly targetCollection: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace publishObservationToAozora {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publishes a completed frame observation to the app-aozora collection com.etzhayyim.apps.mikurabe.frameObservation.
+     * Executes publication of a validated frame observation to the app-aozora collection.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishObservationToAozora.Params,
@@ -132,21 +156,24 @@ export namespace publishObservationToAozora {
 }
 
 /**
- * Publishes a completed frame observation to the app-aozora collection com.etzhayyim.apps.mikurabe.frameObservation.
+ * Executes publication of a validated frame observation to the app-aozora collection.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [actorDid]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} observationId
- * @param {ActionParam.PrimitiveType<"string">} [publishStatus]
- * @param {ActionParam.PrimitiveType<"timestamp">} publishTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [observationId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [phaseId]
+ * @param {ActionParam.PrimitiveType<"string">} publicationId
+ * @param {ActionParam.PrimitiveType<"string">} publicationStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} targetCollection
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace publishObservationToAozora {
 export interface publishObservationToAozora extends ActionDefinition<publishObservationToAozora.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishObservationToAozora';
-    description: 'Publishes a completed frame observation to the app-aozora collection com.etzhayyim.apps.mikurabe.frameObservation.';
+    description: 'Executes publication of a validated frame observation to the app-aozora collection.';
     displayName: 'Publish Observation to Aozora';
     modifiedEntities: {
       PublisherRecord: {

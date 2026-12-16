@@ -11,17 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestKouhouBriefing {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    announcementRef: {
-      displayName: 'AnnouncementRef';
+    briefingId: {
+      displayName: 'BriefingId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    briefingTimestamp: {
-      displayName: 'BriefingTimestamp';
+    briefingText: {
+      displayName: 'BriefingText';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    clusterId: {
+      displayName: 'ClusterId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,23 +47,11 @@ export namespace ingestKouhouBriefing {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    framingTechniqueCount: {
-      displayName: 'FramingTechniqueCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -59,14 +59,32 @@ export namespace ingestKouhouBriefing {
       nullable: false;
       type: 'string';
     };
-    issuingActorDid: {
-      displayName: 'IssuingActorDid';
+    ingestedAt: {
+      displayName: 'IngestedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    isIngested: {
+      displayName: 'IsIngested';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    issuingAgency: {
+      displayName: 'IssuingAgency';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    topicClusterId: {
-      displayName: 'TopicClusterId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,28 +104,34 @@ export namespace ingestKouhouBriefing {
   };
 
   /**
-   * Ingests a new kouhou briefing from a public-information actor, linking it to an existing topic cluster by announcement reference.
+   * Ingests an official government briefing as a comparison source into the ontology.
    */
   export interface Params {
-    readonly announcementRef: ActionParam.PrimitiveType<'string'>;
+    readonly briefingId: ActionParam.PrimitiveType<'string'>;
 
-    readonly briefingTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly briefingText: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly clusterId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
-
-    readonly framingTechniqueCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly issuingActorDid: ActionParam.PrimitiveType<'string'>;
+    readonly ingestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly topicClusterId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isIngested: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly issuingAgency: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace ingestKouhouBriefing {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingests a new kouhou briefing from a public-information actor, linking it to an existing topic cluster by announcement reference.
+     * Ingests an official government briefing as a comparison source into the ontology.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestKouhouBriefing.Params,
@@ -132,29 +156,32 @@ export namespace ingestKouhouBriefing {
 }
 
 /**
- * Ingests a new kouhou briefing from a public-information actor, linking it to an existing topic cluster by announcement reference.
+ * Ingests an official government briefing as a comparison source into the ontology.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} announcementRef
- * @param {ActionParam.PrimitiveType<"timestamp">} briefingTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} briefingId
+ * @param {ActionParam.PrimitiveType<"string">} briefingText
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [clusterId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} [framingTechniqueCount]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} issuingActorDid
- * @param {ActionParam.PrimitiveType<"string">} [topicClusterId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [ingestedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} isIngested
+ * @param {ActionParam.PrimitiveType<"string">} issuingAgency
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface ingestKouhouBriefing extends ActionDefinition<ingestKouhouBriefing.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestKouhouBriefing';
-    description: 'Ingests a new kouhou briefing from a public-information actor, linking it to an existing topic cluster by announcement reference.';
+    description: 'Ingests an official government briefing as a comparison source into the ontology.';
     displayName: 'Ingest Kouhou Briefing';
     modifiedEntities: {
       KouhouBriefing: {

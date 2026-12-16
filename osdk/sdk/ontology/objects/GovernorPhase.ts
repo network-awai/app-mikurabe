@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TopicCluster } from './TopicCluster.js';
+import type { PublisherRecord } from './PublisherRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,31 @@ import type {
 
 export namespace GovernorPhase {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
+    | 'enteredAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPoisoned'
-    | 'phaseCompletedTimestamp'
-    | 'phaseEnteredTimestamp'
+    | 'isCurrent'
+    | 'ontologyVerificationState'
+    | 'phaseId'
     | 'phaseName'
-    | 'retryCount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentCluster: $SingleLinkAccessor<TopicCluster>;
+    readonly gatedPublications: PublisherRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +57,9 @@ export namespace GovernorPhase {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EnteredAt'
      */
-    readonly entityId: $PropType['string'];
+    readonly enteredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +75,21 @@ export namespace GovernorPhase {
     /**
      *   property status: active
      *
-     *   display name: 'IsPoisoned'
+     *   display name: 'IsCurrent'
      */
-    readonly isPoisoned: $PropType['boolean'] | undefined;
+    readonly isCurrent: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseCompletedTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phaseCompletedTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseEnteredTimestamp'
+     *   display name: 'PhaseId'
      */
-    readonly phaseEnteredTimestamp: $PropType['timestamp'] | undefined;
+    readonly phaseId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -92,9 +99,9 @@ export namespace GovernorPhase {
     /**
      *   property status: active
      *
-     *   display name: 'RetryCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly retryCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +135,16 @@ export interface GovernorPhase extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'GovernorPhase';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'phaseId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: GovernorPhase.ObjectSet;
     props: GovernorPhase.Props;
     linksType: GovernorPhase.Links;
     strictProps: GovernorPhase.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'phaseId';
     apiName: 'GovernorPhase';
-    description: 'A lifecycle phase in the mikurabe governor pipeline, tracking the state of observation processing.';
+    description: 'A phase in the mikurabe governor lifecycle governing the transition from observation to publication.';
     displayName: 'Governor Phase';
     icon: {
       type: 'blueprint';
@@ -146,18 +153,24 @@ export interface GovernorPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentCluster: $ObjectMetadata.Link<TopicCluster, false>;
+      gatedPublications: $ObjectMetadata.Link<PublisherRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'phaseId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +186,9 @@ export interface GovernorPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EnteredAt'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      enteredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +204,21 @@ export interface GovernorPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPoisoned'
+       *   display name: 'IsCurrent'
        */
-      isPoisoned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCurrent: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseCompletedTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      phaseCompletedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseEnteredTimestamp'
+       *   display name: 'PhaseId'
        */
-      phaseEnteredTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      phaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +228,9 @@ export interface GovernorPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RetryCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      retryCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +246,7 @@ export interface GovernorPhase extends $ObjectTypeDefinition {
     };
     rid: 'ri.GovernorPhase';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'phaseId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +256,7 @@ export const GovernorPhase = {
   type: 'object',
   apiName: 'GovernorPhase',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'phaseId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.GovernorPhase',

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace advanceGovernorPhase {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,11 +29,11 @@ export namespace advanceGovernorPhase {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
+    enteredAt: {
+      displayName: 'EnteredAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,23 +47,23 @@ export namespace advanceGovernorPhase {
       nullable: false;
       type: 'string';
     };
-    isPoisoned: {
-      displayName: 'IsPoisoned';
+    isCurrent: {
+      displayName: 'IsCurrent';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    phaseCompletedTimestamp: {
-      displayName: 'PhaseCompletedTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    phaseEnteredTimestamp: {
-      displayName: 'PhaseEnteredTimestamp';
+    phaseId: {
+      displayName: 'PhaseId';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     phaseName: {
       displayName: 'PhaseName';
@@ -65,11 +71,11 @@ export namespace advanceGovernorPhase {
       nullable: false;
       type: 'string';
     };
-    retryCount: {
-      displayName: 'RetryCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +92,30 @@ export namespace advanceGovernorPhase {
   };
 
   /**
-   * Transitions the governor pipeline to the next phase for a topic cluster, detecting and flagging poisoned states.
+   * Advances the governor lifecycle to the next phase (OBSERVE → VALIDATE_ONLY → VALIDATE_AND_EXECUTE).
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly enteredAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPoisoned?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isCurrent: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly phaseCompletedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly phaseEnteredTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly phaseId: ActionParam.PrimitiveType<'string'>;
 
     readonly phaseName: ActionParam.PrimitiveType<'string'>;
 
-    readonly retryCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace advanceGovernorPhase {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transitions the governor pipeline to the next phase for a topic cluster, detecting and flagging poisoned states.
+     * Advances the governor lifecycle to the next phase (OBSERVE → VALIDATE_ONLY → VALIDATE_AND_EXECUTE).
      */
     applyAction<OP extends ApplyActionOptions>(
       args: advanceGovernorPhase.Params,
@@ -132,29 +140,30 @@ export namespace advanceGovernorPhase {
 }
 
 /**
- * Transitions the governor pipeline to the next phase for a topic cluster, detecting and flagging poisoned states.
+ * Advances the governor lifecycle to the next phase (OBSERVE → VALIDATE_ONLY → VALIDATE_AND_EXECUTE).
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"timestamp">} enteredAt
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPoisoned]
- * @param {ActionParam.PrimitiveType<"timestamp">} phaseCompletedTimestamp
- * @param {ActionParam.PrimitiveType<"timestamp">} phaseEnteredTimestamp
+ * @param {ActionParam.PrimitiveType<"boolean">} isCurrent
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} phaseId
  * @param {ActionParam.PrimitiveType<"string">} phaseName
- * @param {ActionParam.PrimitiveType<"integer">} [retryCount]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface advanceGovernorPhase extends ActionDefinition<advanceGovernorPhase.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'advanceGovernorPhase';
-    description: 'Transitions the governor pipeline to the next phase for a topic cluster, detecting and flagging poisoned states.';
+    description: 'Advances the governor lifecycle to the next phase (OBSERVE → VALIDATE_ONLY → VALIDATE_AND_EXECUTE).';
     displayName: 'Advance Governor Phase';
     modifiedEntities: {
       GovernorPhase: {

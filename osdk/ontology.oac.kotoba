@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "network-awai/app-mikurabe")
   (:iri-base "https://itonami.cloud/ns/mikurabe-narrative-framing#")
-
-  (class :mikurabe-narrative-framing/KawarabanMirror
-    (:extends [:kotoba/Resource])
-    (:implements [:mikurabe-narrative-framing/DomainGovernedArtifact])
-    (:primary-key :mikurabe-narrative-framing/entityId)
-    (:required [:mikurabe-narrative-framing/entityId :mikurabe-narrative-framing/sourceAccountDid :mikurabe-narrative-framing/publicationTimestamp :mikurabe-narrative-framing/topicClusterId :mikurabe-narrative-framing/sectionRoute :mikurabe-narrative-framing/isPubliclyAccessible])
-    (:invariant "A KawarabanMirror must have isPubliclyAccessible=true and a valid sourceAccountDid before entering the observation pipeline.")
-    (:meaning "Source integrity gate"))
-
-  (class :mikurabe-narrative-framing/KouhouBriefing
-    (:extends [:kotoba/Resource])
-    (:implements [:mikurabe-narrative-framing/DomainGovernedArtifact])
-    (:primary-key :mikurabe-narrative-framing/entityId)
-    (:required [:mikurabe-narrative-framing/entityId :mikurabe-narrative-framing/issuingActorDid :mikurabe-narrative-framing/announcementRef :mikurabe-narrative-framing/briefingTimestamp :mikurabe-narrative-framing/topicClusterId :mikurabe-narrative-framing/framingTechniqueCount])
-    (:invariant "A TopicCluster must contain at least two distinct sources (mirrors or briefings) before any FrameObservation can be recorded.")
-    (:meaning "Comparative grouping boundary"))
-
-  (class :mikurabe-narrative-framing/TopicCluster
-    (:extends [:kotoba/Resource])
-    (:implements [:mikurabe-narrative-framing/DomainGovernedArtifact])
-    (:primary-key :mikurabe-narrative-framing/entityId)
-    (:required [:mikurabe-narrative-framing/entityId :mikurabe-narrative-framing/clusterLabel :mikurabe-narrative-framing/sourceCount :mikurabe-narrative-framing/firstObservationTimestamp :mikurabe-narrative-framing/lastObservationTimestamp :mikurabe-narrative-framing/isActive])
-    (:invariant "A FrameObservation must describe framing technique differences only; it must never assert what actually happened or express a standing opini")
-    (:meaning "Non-opinion constraint"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :mikurabe-narrative-framing/FrameObservation
     (:extends [:kotoba/Resource])
-    (:implements [:mikurabe-narrative-framing/DomainGovernedArtifact])
-    (:primary-key :mikurabe-narrative-framing/entityId)
-    (:required [:mikurabe-narrative-framing/entityId :mikurabe-narrative-framing/topicClusterId :mikurabe-narrative-framing/observedTechnique :mikurabe-narrative-framing/citationAnchor :mikurabe-narrative-framing/observationTimestamp :mikurabe-narrative-framing/confidenceScore :mikurabe-narrative-framing/isPublishedToAozora])
-    (:invariant "GovernorPhase transitions must follow the defined order (ingest → compare → observe → publish) and cannot regress to a prior phase without e")
-    (:meaning "Pipeline state ordering"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mikurabe-narrative-framing/observationId)
+    (:required [:mikurabe-narrative-framing/observationId :mikurabe-narrative-framing/framingTechnique :mikurabe-narrative-framing/confidenceScore :mikurabe-narrative-framing/isPublished :mikurabe-narrative-framing/observedAt])
+    (:invariant "A FrameObservation must never assert what happened or express a standing opinion about any source; it must remain citation-grounded techniqu")
+    (:meaning "governed-observation"))
+
+  (class :mikurabe-narrative-framing/TopicCluster
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mikurabe-narrative-framing/clusterId)
+    (:required [:mikurabe-narrative-framing/clusterId :mikurabe-narrative-framing/clusterLabel :mikurabe-narrative-framing/sourceCount :mikurabe-narrative-framing/isActive :mikurabe-narrative-framing/observationId])
+    (:invariant "Publication to aozora requires the GovernorPhase to be in VALIDATE_AND_EXECUTE with a matching validationDigest; OBSERVE and VALIDATE_ONLY p")
+    (:meaning "lifecycle-gate"))
+
+  (class :mikurabe-narrative-framing/KawarabanMirror
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mikurabe-narrative-framing/mirrorId)
+    (:required [:mikurabe-narrative-framing/mirrorId :mikurabe-narrative-framing/sourceDid :mikurabe-narrative-framing/mirrorUrl :mikurabe-narrative-framing/isVerified :mikurabe-narrative-framing/mirroredAt :mikurabe-narrative-framing/clusterId])
+    (:invariant "A TopicCluster must contain at least 2 sources (mirrors or briefings) to enable comparative framing; single-source clusters are rejected.")
+    (:meaning "source-grouping"))
+
+  (class :mikurabe-narrative-framing/KouhouBriefing
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mikurabe-narrative-framing/briefingId)
+    (:required [:mikurabe-narrative-framing/briefingId :mikurabe-narrative-framing/issuingAgency :mikurabe-narrative-framing/briefingText :mikurabe-narrative-framing/isIngested :mikurabe-narrative-framing/ingestedAt :mikurabe-narrative-framing/clusterId])
+    (:invariant "KawarabanMirror records are passive ingests from etzhayyim/com-etzhayyim-kawaraban and must never be mutated after verification; the origina")
+    (:meaning "passive-source"))
 
   (class :mikurabe-narrative-framing/GovernorPhase
     (:extends [:kotoba/Resource])
-    (:implements [:mikurabe-narrative-framing/DomainGovernedArtifact])
-    (:primary-key :mikurabe-narrative-framing/entityId)
-    (:required [:mikurabe-narrative-framing/entityId :mikurabe-narrative-framing/phaseName :mikurabe-narrative-framing/phaseEnteredTimestamp :mikurabe-narrative-framing/phaseCompletedTimestamp :mikurabe-narrative-framing/isPoisoned :mikurabe-narrative-framing/retryCount])
-    (:invariant "A given FrameObservation must not produce more than one PublisherRecord with publishStatus=published for the same targetCollection.")
-    (:meaning "Publication deduplication"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mikurabe-narrative-framing/phaseId)
+    (:required [:mikurabe-narrative-framing/phaseId :mikurabe-narrative-framing/phaseName :mikurabe-narrative-framing/isCurrent :mikurabe-narrative-framing/enteredAt])
+    (:invariant "egressPermitted must be false by default; only VALIDATE_AND_EXECUTE phase with explicit governor approval may set it true per ADR-2608130100")
+    (:meaning "green-cross-gate"))
 
   (class :mikurabe-narrative-framing/PublisherRecord
     (:extends [:kotoba/Resource])
-    (:implements [:mikurabe-narrative-framing/DomainGovernedArtifact])
-    (:primary-key :mikurabe-narrative-framing/entityId)
-    (:required [:mikurabe-narrative-framing/entityId :mikurabe-narrative-framing/observationId :mikurabe-narrative-framing/targetCollection :mikurabe-narrative-framing/publishTimestamp :mikurabe-narrative-framing/publishStatus :mikurabe-narrative-framing/actorDid])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mikurabe-narrative-framing/publicationId)
+    (:required [:mikurabe-narrative-framing/publicationId :mikurabe-narrative-framing/targetCollection :mikurabe-narrative-framing/publishedAt :mikurabe-narrative-framing/publicationStatus :mikurabe-narrative-framing/observationId :mikurabe-narrative-framing/phaseId])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A record of a published frame observation sent to the app-aozora collection."))
+    (:meaning "A record of a publication event to app-aozora collection com.etzhayyim.apps.mikurabe.frameObservation."))
 
-  (relation :mikurabe-narrative-framing/clusteredMirrors
+  (relation :mikurabe-narrative-framing/clusterContainsMirror
     (:from :mikurabe-narrative-framing/TopicCluster)
     (:to :mikurabe-narrative-framing/KawarabanMirror)
-    (:foreign-key :mikurabe-narrative-framing/entityId))
+    (:foreign-key :mikurabe-narrative-framing/clusterId))
 
-  (relation :mikurabe-narrative-framing/clusteredBriefings
+  (relation :mikurabe-narrative-framing/clusterContainsBriefing
     (:from :mikurabe-narrative-framing/TopicCluster)
     (:to :mikurabe-narrative-framing/KouhouBriefing)
-    (:foreign-key :mikurabe-narrative-framing/entityId))
+    (:foreign-key :mikurabe-narrative-framing/clusterId))
 
-  (relation :mikurabe-narrative-framing/observedInCluster
+  (relation :mikurabe-narrative-framing/observationDerivedFromCluster
     (:from :mikurabe-narrative-framing/FrameObservation)
     (:to :mikurabe-narrative-framing/TopicCluster)
-    (:foreign-key :mikurabe-narrative-framing/entityId))
+    (:foreign-key :mikurabe-narrative-framing/observationId))
 
-  (relation :mikurabe-narrative-framing/publishedAsRecord
+  (relation :mikurabe-narrative-framing/observationPublishedVia
     (:from :mikurabe-narrative-framing/FrameObservation)
     (:to :mikurabe-narrative-framing/PublisherRecord)
-    (:foreign-key :mikurabe-narrative-framing/entityId))
+    (:foreign-key :mikurabe-narrative-framing/observationId))
 
-  (relation :mikurabe-narrative-framing/governedPhase
-    (:from :mikurabe-narrative-framing/TopicCluster)
-    (:to :mikurabe-narrative-framing/GovernorPhase)
-    (:foreign-key :mikurabe-narrative-framing/entityId))
+  (relation :mikurabe-narrative-framing/governorPhaseGatesPublication
+    (:from :mikurabe-narrative-framing/GovernorPhase)
+    (:to :mikurabe-narrative-framing/PublisherRecord)
+    (:foreign-key :mikurabe-narrative-framing/phaseId))
 
-  (action :mikurabe-narrative-framing/register-mirror-source
-    (:target :mikurabe-narrative-framing/KawarabanMirror)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Registers a new publicly accessible kawaraban mirror article into the observation pipeline, validating its DID and public accessibility."))
+  (cross-relation :mikurabe-narrative-framing/mikurabeNarrativeFramingToRepositoryAnchor
+    (:from :mikurabe-narrative-framing/FrameObservation)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :mikurabe-narrative-framing/repositoryAnchorId))
 
-  (action :mikurabe-narrative-framing/ingest-kouhou-briefing
-    (:target :mikurabe-narrative-framing/KouhouBriefing)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Ingests a new kouhou briefing from a public-information actor, linking it to an existing topic cluster by announcement reference."))
+  (cross-relation :mikurabe-narrative-framing/mikurabeNarrativeFramingToCanonicalParent
+    (:from :mikurabe-narrative-framing/FrameObservation)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :mikurabe-narrative-framing/canonicalTargetId))
 
   (action :mikurabe-narrative-framing/record-frame-observation
     (:target :mikurabe-narrative-framing/FrameObservation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records a citation-grounded narrative framing technique observation for a topic cluster, computing a confidence score."))
+    (:meaning "Records a new citation-grounded narrative-framing observation from a topic cluster comparison."))
+
+  (action :mikurabe-narrative-framing/ingest-kouhou-briefing
+    (:target :mikurabe-narrative-framing/KouhouBriefing)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingests an official government briefing as a comparison source into the ontology."))
+
+  (action :mikurabe-narrative-framing/register-mirror-source
+    (:target :mikurabe-narrative-framing/KawarabanMirror)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new kawaraban mirror article as a passive comparison source."))
 
   (action :mikurabe-narrative-framing/advance-governor-phase
     (:target :mikurabe-narrative-framing/GovernorPhase)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Transitions the governor pipeline to the next phase for a topic cluster, detecting and flagging poisoned states."))
+    (:meaning "Advances the governor lifecycle to the next phase (OBSERVE → VALIDATE_ONLY → VALIDATE_AND_EXECUTE)."))
 
   (action :mikurabe-narrative-framing/publish-observation-to-aozora
     (:target :mikurabe-narrative-framing/PublisherRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Publishes a completed frame observation to the app-aozora collection com.etzhayyim.apps.mikurabe.frameObservation."))
+    (:meaning "Executes publication of a validated frame observation to the app-aozora collection."))
 
 )
