@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TopicCluster } from './TopicCluster.js';
 import type { PublisherRecord } from './PublisherRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,32 +20,35 @@ import type {
 
 export namespace FrameObservation {
   export type PropertyKeys =
-    | 'citationAnchor'
+    | 'canonicalTargetId'
     | 'confidenceScore'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
+    | 'framingTechnique'
     | 'governanceStatus'
-    | 'isPublishedToAozora'
-    | 'observationTimestamp'
-    | 'observedTechnique'
-    | 'topicClusterId'
+    | 'isPublished'
+    | 'observationId'
+    | 'observedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly observations: TopicCluster.ObjectSet;
     readonly publicationRecords: PublisherRecord.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CitationAnchor'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly citationAnchor: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,15 +70,15 @@ export namespace FrameObservation {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FramingTechnique'
+     */
+    readonly framingTechnique: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +88,33 @@ export namespace FrameObservation {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublishedToAozora'
+     *   display name: 'IsPublished'
      */
-    readonly isPublishedToAozora: $PropType['boolean'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationTimestamp'
+     *   display name: 'ObservationId'
      */
-    readonly observationTimestamp: $PropType['timestamp'] | undefined;
+    readonly observationId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ObservedTechnique'
+     *   display name: 'ObservedAt'
      */
-    readonly observedTechnique: $PropType['string'] | undefined;
+    readonly observedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TopicClusterId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly topicClusterId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +148,16 @@ export interface FrameObservation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FrameObservation';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'observationId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FrameObservation.ObjectSet;
     props: FrameObservation.Props;
     linksType: FrameObservation.Links;
     strictProps: FrameObservation.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'observationId';
     apiName: 'FrameObservation';
-    description: 'A citation-grounded observation about how a topic was framed across compared sources, published to app-aozora.';
+    description: 'A citation-grounded observation about how a topic was framed across compared sources, never asserting what happened or expressing opinion.';
     displayName: 'Frame Observation';
     icon: {
       type: 'blueprint';
@@ -155,25 +166,27 @@ export interface FrameObservation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       observations: $ObjectMetadata.Link<TopicCluster, true>;
       publicationRecords: $ObjectMetadata.Link<PublisherRecord, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'observationId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CitationAnchor'
+       *   display name: 'CanonicalTargetId'
        */
-      citationAnchor: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,15 +208,15 @@ export interface FrameObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FramingTechnique'
+       */
+      framingTechnique: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +226,33 @@ export interface FrameObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublishedToAozora'
+       *   display name: 'IsPublished'
        */
-      isPublishedToAozora: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationTimestamp'
+       *   display name: 'ObservationId'
        */
-      observationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      observationId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservedTechnique'
+       *   display name: 'ObservedAt'
        */
-      observedTechnique: $PropertyDef<'string', 'nullable', 'single'>;
+      observedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TopicClusterId'
+       *   display name: 'OntologyVerificationState'
        */
-      topicClusterId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +268,7 @@ export interface FrameObservation extends $ObjectTypeDefinition {
     };
     rid: 'ri.FrameObservation';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'observationId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +278,7 @@ export const FrameObservation = {
   type: 'object',
   apiName: 'FrameObservation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'observationId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FrameObservation',

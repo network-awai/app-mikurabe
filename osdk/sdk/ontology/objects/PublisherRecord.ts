@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FrameObservation } from './FrameObservation.js';
+import type { GovernorPhase } from './GovernorPhase.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,20 +18,24 @@ import type {
 
 export namespace PublisherRecord {
   export type PropertyKeys =
-    | 'actorDid'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'observationId'
-    | 'publishStatus'
-    | 'publishTimestamp'
+    | 'ontologyVerificationState'
+    | 'phaseId'
+    | 'publicationId'
+    | 'publicationStatus'
+    | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'targetCollection'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly governingPhase: $SingleLinkAccessor<GovernorPhase>;
     readonly sourceObservation: $SingleLinkAccessor<FrameObservation>;
   }
 
@@ -38,9 +43,9 @@ export namespace PublisherRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ActorDid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorDid: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,12 +58,6 @@ export namespace PublisherRecord {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,15 +79,39 @@ export namespace PublisherRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PublishStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publishStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublishTimestamp'
+     *   display name: 'PhaseId'
      */
-    readonly publishTimestamp: $PropType['timestamp'] | undefined;
+    readonly phaseId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationId'
+     */
+    readonly publicationId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationStatus'
+     */
+    readonly publicationStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublishedAt'
+     */
+    readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +151,16 @@ export interface PublisherRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PublisherRecord';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'publicationId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PublisherRecord.ObjectSet;
     props: PublisherRecord.Props;
     linksType: PublisherRecord.Links;
     strictProps: PublisherRecord.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'publicationId';
     apiName: 'PublisherRecord';
-    description: 'A record of a published frame observation sent to the app-aozora collection.';
+    description: 'A record of a publication event to app-aozora collection com.etzhayyim.apps.mikurabe.frameObservation.';
     displayName: 'Publisher Record';
     icon: {
       type: 'blueprint';
@@ -146,24 +169,25 @@ export interface PublisherRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      governingPhase: $ObjectMetadata.Link<GovernorPhase, false>;
       sourceObservation: $ObjectMetadata.Link<FrameObservation, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'publicationId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorDid'
+       *   display name: 'CanonicalTargetId'
        */
-      actorDid: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,12 +200,6 @@ export interface PublisherRecord extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +221,39 @@ export interface PublisherRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublishStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      publishStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublishTimestamp'
+       *   display name: 'PhaseId'
        */
-      publishTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationId'
+       */
+      publicationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationStatus'
+       */
+      publicationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublishedAt'
+       */
+      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +275,7 @@ export interface PublisherRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.PublisherRecord';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'publicationId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +285,7 @@ export const PublisherRecord = {
   type: 'object',
   apiName: 'PublisherRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'publicationId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PublisherRecord',

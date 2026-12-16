@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,98 +34,117 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-mikurabe under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objKawarabanMirror = defineObject({
-  apiName: "KawarabanMirror",
-  displayName: "Kawaraban Mirror Article",
-  pluralDisplayName: "Kawaraban Mirror Articles",
-  description: "A publicly published mirror article from a kawaraban source account, grouped by mention-edge or section-route graph.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objFrameObservation = defineObject({
+  apiName: "FrameObservation",
+  displayName: "Frame Observation",
+  pluralDisplayName: "Frame Observations",
+  description: "A citation-grounded observation about how a topic was framed across compared sources, never asserting what happened or expressing opinion.",
+  primaryKeyPropertyApiName: "observationId",
+  titlePropertyApiName: "observationId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    sourceAccountDid: str(),
-    publicationTimestamp: ts(),
-    topicClusterId: str(),
-    sectionRoute: str(),
-    isPubliclyAccessible: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objKouhouBriefing = defineObject({
-  apiName: "KouhouBriefing",
-  displayName: "Kouhou Briefing",
-  pluralDisplayName: "Kouhou Briefings",
-  description: "A briefing document issued by a public-information actor regarding an official announcement.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    issuingActorDid: str(),
-    announcementRef: str(),
-    briefingTimestamp: ts(),
-    topicClusterId: str(),
-    framingTechniqueCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    observationId: str(),
+    framingTechnique: str(),
+    confidenceScore: dbl(),
+    isPublished: bool(),
+    observedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,46 +154,77 @@ export const objTopicCluster = defineObject({
   apiName: "TopicCluster",
   displayName: "Topic Cluster",
   pluralDisplayName: "Topic Clusters",
-  description: "A grouping of related kawaraban mirrors or kouhou briefings on the same public topic or official announcement.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "A group of N already-public kawaraban mirror articles or kouhou briefings on the same official announcement, grouped by mention-edge or section-route graph.",
+  primaryKeyPropertyApiName: "clusterId",
+  titlePropertyApiName: "clusterId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
+    clusterId: str(),
     clusterLabel: str(),
     sourceCount: int(),
-    firstObservationTimestamp: ts(),
-    lastObservationTimestamp: ts(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    observationId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objFrameObservation = defineObject({
-  apiName: "FrameObservation",
-  displayName: "Frame Observation",
-  pluralDisplayName: "Frame Observations",
-  description: "A citation-grounded observation about how a topic was framed across compared sources, published to app-aozora.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objKawarabanMirror = defineObject({
+  apiName: "KawarabanMirror",
+  displayName: "Kawaraban Mirror",
+  pluralDisplayName: "Kawaraban Mirrors",
+  description: "A passive mirror of a public kawaraban article ingested from etzhayyim/com-etzhayyim-kawaraban as a comparison source.",
+  primaryKeyPropertyApiName: "mirrorId",
+  titlePropertyApiName: "mirrorId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    topicClusterId: str(),
-    observedTechnique: str(),
-    citationAnchor: str(),
-    observationTimestamp: ts(),
-    confidenceScore: dbl(),
-    isPublishedToAozora: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    mirrorId: str(),
+    sourceDid: str(),
+    mirrorUrl: str(),
+    isVerified: bool(),
+    mirroredAt: ts(),
+    clusterId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objKouhouBriefing = defineObject({
+  apiName: "KouhouBriefing",
+  displayName: "Kouhou Briefing",
+  pluralDisplayName: "Kouhou Briefings",
+  description: "An official government briefing ingested as a comparison source for narrative-framing observation.",
+  primaryKeyPropertyApiName: "briefingId",
+  titlePropertyApiName: "briefingId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    briefingId: str(),
+    issuingAgency: str(),
+    briefingText: str(),
+    isIngested: bool(),
+    ingestedAt: ts(),
+    clusterId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,21 +234,22 @@ export const objGovernorPhase = defineObject({
   apiName: "GovernorPhase",
   displayName: "Governor Phase",
   pluralDisplayName: "Governor Phases",
-  description: "A lifecycle phase in the mikurabe governor pipeline, tracking the state of observation processing.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "A phase in the mikurabe governor lifecycle governing the transition from observation to publication.",
+  primaryKeyPropertyApiName: "phaseId",
+  titlePropertyApiName: "phaseId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
+    phaseId: str(),
     phaseName: str(),
-    phaseEnteredTimestamp: ts(),
-    phaseCompletedTimestamp: ts(),
-    isPoisoned: bool(),
-    retryCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isCurrent: bool(),
+    enteredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,74 +259,77 @@ export const objPublisherRecord = defineObject({
   apiName: "PublisherRecord",
   displayName: "Publisher Record",
   pluralDisplayName: "Publisher Records",
-  description: "A record of a published frame observation sent to the app-aozora collection.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "A record of a publication event to app-aozora collection com.etzhayyim.apps.mikurabe.frameObservation.",
+  primaryKeyPropertyApiName: "publicationId",
+  titlePropertyApiName: "publicationId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    observationId: str(),
+    publicationId: str(),
     targetCollection: str(),
-    publishTimestamp: ts(),
-    publishStatus: str(),
-    actorDid: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    publishedAt: ts(),
+    publicationStatus: str(),
+    observationId: str(),
+    phaseId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkClusteredMirrors = defineLink({
-  apiName: "clusteredMirrors",
+export const linkClusterContainsMirror = defineLink({
+  apiName: "clusterContainsMirror",
   one: {
     object: objTopicCluster,
     metadata: {
-      apiName: "clusteredMirrors",
-      displayName: "clusteredMirrors",
-      pluralDisplayName: "clusteredMirrors",
+      apiName: "mirrors",
+      displayName: "mirrors",
+      pluralDisplayName: "mirrors",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objKawarabanMirror,
     metadata: {
-      apiName: "parentCluster",
-      displayName: "parentCluster",
-      pluralDisplayName: "parentCluster",
+      apiName: "cluster",
+      displayName: "cluster",
+      pluralDisplayName: "cluster",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "clusterId",
 });
 
-export const linkClusteredBriefings = defineLink({
-  apiName: "clusteredBriefings",
+export const linkClusterContainsBriefing = defineLink({
+  apiName: "clusterContainsBriefing",
   one: {
     object: objTopicCluster,
     metadata: {
-      apiName: "clusteredBriefings",
-      displayName: "clusteredBriefings",
-      pluralDisplayName: "clusteredBriefings",
+      apiName: "briefings",
+      displayName: "briefings",
+      pluralDisplayName: "briefings",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objKouhouBriefing,
     metadata: {
-      apiName: "parentCluster",
-      displayName: "parentCluster",
-      pluralDisplayName: "parentCluster",
+      apiName: "cluster",
+      displayName: "cluster",
+      pluralDisplayName: "cluster",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "clusterId",
 });
 
-export const linkObservedInCluster = defineLink({
-  apiName: "observedInCluster",
+export const linkObservationDerivedFromCluster = defineLink({
+  apiName: "observationDerivedFromCluster",
   one: {
     object: objFrameObservation,
     metadata: {
@@ -285,17 +342,17 @@ export const linkObservedInCluster = defineLink({
   toMany: {
     object: objTopicCluster,
     metadata: {
-      apiName: "parentCluster",
-      displayName: "parentCluster",
-      pluralDisplayName: "parentCluster",
+      apiName: "sourceCluster",
+      displayName: "sourceCluster",
+      pluralDisplayName: "sourceCluster",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "observationId",
 });
 
-export const linkPublishedAsRecord = defineLink({
-  apiName: "publishedAsRecord",
+export const linkObservationPublishedVia = defineLink({
+  apiName: "observationPublishedVia",
   one: {
     object: objFrameObservation,
     metadata: {
@@ -314,43 +371,89 @@ export const linkPublishedAsRecord = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "observationId",
 });
 
-export const linkGovernedPhase = defineLink({
-  apiName: "governedPhase",
+export const linkGovernorPhaseGatesPublication = defineLink({
+  apiName: "governorPhaseGatesPublication",
   one: {
-    object: objTopicCluster,
+    object: objGovernorPhase,
     metadata: {
-      apiName: "governedPhases",
-      displayName: "governedPhases",
-      pluralDisplayName: "governedPhases",
+      apiName: "gatedPublications",
+      displayName: "gatedPublications",
+      pluralDisplayName: "gatedPublications",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objGovernorPhase,
+    object: objPublisherRecord,
     metadata: {
-      apiName: "parentCluster",
-      displayName: "parentCluster",
-      pluralDisplayName: "parentCluster",
+      apiName: "governingPhase",
+      displayName: "governingPhase",
+      pluralDisplayName: "governingPhase",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "phaseId",
 });
 
-export const actionRegisterMirrorSource = defineCreateObjectAction({
-  objectType: objKawarabanMirror,
-  apiName: "register-mirror-source",
-  displayName: "Register Mirror Source",
-  description: "Registers a new publicly accessible kawaraban mirror article into the observation pipeline, validating its DID and public accessibility.",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "mikurabeNarrativeFramingToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "mikurabeNarrativeFramingGovernedRecords",
+      displayName: "mikurabeNarrativeFramingGovernedRecords",
+      pluralDisplayName: "mikurabeNarrativeFramingGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFrameObservation,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "mikurabeNarrativeFramingToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "mikurabeNarrativeFramingDomainItems",
+      displayName: "mikurabeNarrativeFramingDomainItems",
+      pluralDisplayName: "mikurabeNarrativeFramingDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFrameObservation,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRecordFrameObservation = defineCreateObjectAction({
+  objectType: objFrameObservation,
+  apiName: "record-frame-observation",
+  displayName: "Record Frame Observation",
+  description: "Records a new citation-grounded narrative-framing observation from a topic cluster comparison.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    sourceAccountDid: reqStr(),
-    publicationTimestamp: reqTs(),
-    topicClusterId: reqStr(),
+    observationId: reqStr(),
+    framingTechnique: reqStr(),
+    confidenceScore: reqDbl(),
+    isPublished: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -363,13 +466,13 @@ export const actionIngestKouhouBriefing = defineCreateObjectAction({
   objectType: objKouhouBriefing,
   apiName: "ingest-kouhou-briefing",
   displayName: "Ingest Kouhou Briefing",
-  description: "Ingests a new kouhou briefing from a public-information actor, linking it to an existing topic cluster by announcement reference.",
+  description: "Ingests an official government briefing as a comparison source into the ontology.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    issuingActorDid: reqStr(),
-    announcementRef: reqStr(),
-    briefingTimestamp: reqTs(),
+    briefingId: reqStr(),
+    issuingAgency: reqStr(),
+    briefingText: reqStr(),
+    isIngested: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -378,17 +481,17 @@ export const actionIngestKouhouBriefing = defineCreateObjectAction({
   },
 });
 
-export const actionRecordFrameObservation = defineCreateObjectAction({
-  objectType: objFrameObservation,
-  apiName: "record-frame-observation",
-  displayName: "Record Frame Observation",
-  description: "Records a citation-grounded narrative framing technique observation for a topic cluster, computing a confidence score.",
+export const actionRegisterMirrorSource = defineCreateObjectAction({
+  objectType: objKawarabanMirror,
+  apiName: "register-mirror-source",
+  displayName: "Register Mirror Source",
+  description: "Registers a new kawaraban mirror article as a passive comparison source.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    topicClusterId: reqStr(),
-    observedTechnique: reqStr(),
-    citationAnchor: reqStr(),
+    mirrorId: reqStr(),
+    sourceDid: reqStr(),
+    mirrorUrl: reqStr(),
+    isVerified: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -401,13 +504,13 @@ export const actionAdvanceGovernorPhase = defineCreateObjectAction({
   objectType: objGovernorPhase,
   apiName: "advance-governor-phase",
   displayName: "Advance Governor Phase",
-  description: "Transitions the governor pipeline to the next phase for a topic cluster, detecting and flagging poisoned states.",
+  description: "Advances the governor lifecycle to the next phase (OBSERVE → VALIDATE_ONLY → VALIDATE_AND_EXECUTE).",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
+    phaseId: reqStr(),
     phaseName: reqStr(),
-    phaseEnteredTimestamp: reqTs(),
-    phaseCompletedTimestamp: reqTs(),
+    isCurrent: reqBool(),
+    enteredAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -420,13 +523,13 @@ export const actionPublishObservationToAozora = defineCreateObjectAction({
   objectType: objPublisherRecord,
   apiName: "publish-observation-to-aozora",
   displayName: "Publish Observation to Aozora",
-  description: "Publishes a completed frame observation to the app-aozora collection com.etzhayyim.apps.mikurabe.frameObservation.",
+  description: "Executes publication of a validated frame observation to the app-aozora collection.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    observationId: reqStr(),
+    publicationId: reqStr(),
     targetCollection: reqStr(),
-    publishTimestamp: reqTs(),
+    publishedAt: reqTs(),
+    publicationStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

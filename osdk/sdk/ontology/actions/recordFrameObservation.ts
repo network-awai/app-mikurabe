@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordFrameObservation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    citationAnchor: {
-      displayName: 'CitationAnchor';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     confidenceScore: {
       displayName: 'ConfidenceScore';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
     createdAt: {
@@ -35,14 +35,14 @@ export namespace recordFrameObservation {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    framingTechnique: {
+      displayName: 'FramingTechnique';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,28 +53,34 @@ export namespace recordFrameObservation {
       nullable: false;
       type: 'string';
     };
-    isPublishedToAozora: {
-      displayName: 'IsPublishedToAozora';
+    isPublished: {
+      displayName: 'IsPublished';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    observationTimestamp: {
-      displayName: 'ObservationTimestamp';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    observedTechnique: {
-      displayName: 'ObservedTechnique';
+    observationId: {
+      displayName: 'ObservationId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    topicClusterId: {
-      displayName: 'TopicClusterId';
+    observedAt: {
+      displayName: 'ObservedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +98,32 @@ export namespace recordFrameObservation {
   };
 
   /**
-   * Records a citation-grounded narrative framing technique observation for a topic cluster, computing a confidence score.
+   * Records a new citation-grounded narrative-framing observation from a topic cluster comparison.
    */
   export interface Params {
-    readonly citationAnchor: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly confidenceScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly framingTechnique: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublishedToAozora?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isPublished: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly observationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly observationId: ActionParam.PrimitiveType<'string'>;
 
-    readonly observedTechnique: ActionParam.PrimitiveType<'string'>;
+    readonly observedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly topicClusterId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace recordFrameObservation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a citation-grounded narrative framing technique observation for a topic cluster, computing a confidence score.
+     * Records a new citation-grounded narrative-framing observation from a topic cluster comparison.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordFrameObservation.Params,
@@ -140,30 +148,31 @@ export namespace recordFrameObservation {
 }
 
 /**
- * Records a citation-grounded narrative framing technique observation for a topic cluster, computing a confidence score.
+ * Records a new citation-grounded narrative-framing observation from a topic cluster comparison.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} citationAnchor
- * @param {ActionParam.PrimitiveType<"double">} [confidenceScore]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} confidenceScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} framingTechnique
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublishedToAozora]
- * @param {ActionParam.PrimitiveType<"timestamp">} [observationTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} observedTechnique
- * @param {ActionParam.PrimitiveType<"string">} topicClusterId
+ * @param {ActionParam.PrimitiveType<"boolean">} isPublished
+ * @param {ActionParam.PrimitiveType<"string">} observationId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [observedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordFrameObservation extends ActionDefinition<recordFrameObservation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordFrameObservation';
-    description: 'Records a citation-grounded narrative framing technique observation for a topic cluster, computing a confidence score.';
+    description: 'Records a new citation-grounded narrative-framing observation from a topic cluster comparison.';
     displayName: 'Record Frame Observation';
     modifiedEntities: {
       FrameObservation: {

@@ -2,7 +2,7 @@
   "actionTypes": {
     "advance-governor-phase": {
       "apiName": "advance-governor-phase",
-      "description": "Transitions the governor pipeline to the next phase for a topic cluster, detecting and flagging poisoned states.",
+      "description": "Advances the governor lifecycle to the next phase (OBSERVE → VALIDATE_ONLY → VALIDATE_AND_EXECUTE).",
       "displayName": "Advance Governor Phase",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -29,12 +38,12 @@
           "required": true,
           "typeClasses": []
         },
-        "entityId": {
+        "enteredAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "EntityId",
+          "displayName": "EnteredAt",
           "required": true,
           "typeClasses": []
         },
@@ -100,30 +109,30 @@
             }
           }
         },
-        "isPoisoned": {
+        "isCurrent": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPoisoned",
-          "required": false,
-          "typeClasses": []
-        },
-        "phaseCompletedTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PhaseCompletedTimestamp",
+          "displayName": "IsCurrent",
           "required": true,
           "typeClasses": []
         },
-        "phaseEnteredTimestamp": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PhaseEnteredTimestamp",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "phaseId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PhaseId",
           "required": true,
           "typeClasses": []
         },
@@ -136,12 +145,12 @@
           "required": true,
           "typeClasses": []
         },
-        "retryCount": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RetryCount",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +178,7 @@
     },
     "ingest-kouhou-briefing": {
       "apiName": "ingest-kouhou-briefing",
-      "description": "Ingests a new kouhou briefing from a public-information actor, linking it to an existing topic cluster by announcement reference.",
+      "description": "Ingests an official government briefing as a comparison source into the ontology.",
       "displayName": "Ingest Kouhou Briefing",
       "operations": [
         {
@@ -178,22 +187,40 @@
         }
       ],
       "parameters": {
-        "announcementRef": {
+        "briefingId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AnnouncementRef",
+          "displayName": "BriefingId",
           "required": true,
           "typeClasses": []
         },
-        "briefingTimestamp": {
+        "briefingText": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BriefingTimestamp",
+          "displayName": "BriefingText",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "clusterId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClusterId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -211,15 +238,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -249,15 +267,6 @@
               }
             }
           }
-        },
-        "framingTechniqueCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FramingTechniqueCount",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -294,21 +303,48 @@
             }
           }
         },
-        "issuingActorDid": {
+        "ingestedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "IssuingActorDid",
+          "displayName": "IngestedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "isIngested": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsIngested",
           "required": true,
           "typeClasses": []
         },
-        "topicClusterId": {
+        "issuingAgency": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TopicClusterId",
+          "displayName": "IssuingAgency",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +372,7 @@
     },
     "publish-observation-to-aozora": {
       "apiName": "publish-observation-to-aozora",
-      "description": "Publishes a completed frame observation to the app-aozora collection com.etzhayyim.apps.mikurabe.frameObservation.",
+      "description": "Executes publication of a validated frame observation to the app-aozora collection.",
       "displayName": "Publish Observation to Aozora",
       "operations": [
         {
@@ -345,12 +381,12 @@
         }
       ],
       "parameters": {
-        "actorDid": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActorDid",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -369,15 +405,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -449,25 +476,61 @@
           },
           "description": "",
           "displayName": "ObservationId",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "publishStatus": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublishStatus",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "publishTimestamp": {
+        "phaseId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PhaseId",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "publicationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "publishedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PublishTimestamp",
+          "displayName": "PublishedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "targetCollection": {
@@ -503,7 +566,7 @@
     },
     "record-frame-observation": {
       "apiName": "record-frame-observation",
-      "description": "Records a citation-grounded narrative framing technique observation for a topic cluster, computing a confidence score.",
+      "description": "Records a new citation-grounded narrative-framing observation from a topic cluster comparison.",
       "displayName": "Record Frame Observation",
       "operations": [
         {
@@ -512,13 +575,13 @@
         }
       ],
       "parameters": {
-        "citationAnchor": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CitationAnchor",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "confidenceScore": {
@@ -527,7 +590,7 @@
           },
           "description": "",
           "displayName": "ConfidenceScore",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -545,15 +608,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -583,6 +637,15 @@
               }
             }
           }
+        },
+        "framingTechnique": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FramingTechnique",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -619,40 +682,49 @@
             }
           }
         },
-        "isPublishedToAozora": {
+        "isPublished": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPublishedToAozora",
-          "required": false,
+          "displayName": "IsPublished",
+          "required": true,
           "typeClasses": []
         },
-        "observationTimestamp": {
+        "observationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ObservationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "observedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ObservationTimestamp",
+          "displayName": "ObservedAt",
           "required": false,
           "typeClasses": []
         },
-        "observedTechnique": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ObservedTechnique",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "topicClusterId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TopicClusterId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -679,7 +751,7 @@
     },
     "register-mirror-source": {
       "apiName": "register-mirror-source",
-      "description": "Registers a new publicly accessible kawaraban mirror article into the observation pipeline, validating its DID and public accessibility.",
+      "description": "Registers a new kawaraban mirror article as a passive comparison source.",
       "displayName": "Register Mirror Source",
       "operations": [
         {
@@ -688,6 +760,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "clusterId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClusterId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -703,15 +793,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -777,48 +858,66 @@
             }
           }
         },
-        "isPubliclyAccessible": {
+        "isVerified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPubliclyAccessible",
-          "required": false,
+          "displayName": "IsVerified",
+          "required": true,
           "typeClasses": []
         },
-        "publicationTimestamp": {
+        "mirrorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MirrorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "mirrorUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MirrorUrl",
+          "required": true,
+          "typeClasses": []
+        },
+        "mirroredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PublicationTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "sectionRoute": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SectionRoute",
+          "displayName": "MirroredAt",
           "required": false,
           "typeClasses": []
         },
-        "sourceAccountDid": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceAccountDid",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "topicClusterId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TopicClusterId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceDid",
           "required": true,
           "typeClasses": []
         },
@@ -847,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-mikurabe under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "FrameObservation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -969,7 +1060,7 @@
           "apiName": "observations",
           "cardinality": "MANY",
           "displayName": "observations",
-          "linkTypeRid": "ri.FrameObservation.observed-in-cluster.TopicCluster",
+          "linkTypeRid": "ri.FrameObservation.observation-derived-from-cluster.TopicCluster",
           "objectTypeApiName": "TopicCluster",
           "status": "ACTIVE"
         },
@@ -977,8 +1068,26 @@
           "apiName": "publicationRecords",
           "cardinality": "MANY",
           "displayName": "publicationRecords",
-          "linkTypeRid": "ri.FrameObservation.published-as-record.PublisherRecord",
+          "linkTypeRid": "ri.FrameObservation.observation-published-via.PublisherRecord",
           "objectTypeApiName": "PublisherRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.mikurabe-narrative-framing-to-repository-anchor.FrameObservation",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.mikurabe-narrative-framing-to-canonical-parent.FrameObservation",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -986,7 +1095,7 @@
         "aliases": [],
         "apiName": "FrameObservation",
         "datasources": [],
-        "description": "A citation-grounded observation about how a topic was framed across compared sources, published to app-aozora.",
+        "description": "A citation-grounded observation about how a topic was framed across compared sources, never asserting what happened or expressing opinion.",
         "displayName": "Frame Observation",
         "icon": {
           "color": "#2D72D2",
@@ -994,14 +1103,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "observationId",
         "properties": {
-          "citationAnchor": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CitationAnchor",
-            "rid": "ri.FrameObservation.citationAnchor",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FrameObservation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1044,24 +1153,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.FrameObservation.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.FrameObservation.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "framingTechnique": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FramingTechnique",
+            "rid": "ri.FrameObservation.framingTechnique",
             "status": {
               "type": "active"
             },
@@ -1080,48 +1189,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublishedToAozora": {
+          "isPublished": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublishedToAozora",
-            "rid": "ri.FrameObservation.isPublishedToAozora",
+            "displayName": "IsPublished",
+            "rid": "ri.FrameObservation.isPublished",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observationTimestamp": {
+          "observationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ObservationId",
+            "rid": "ri.FrameObservation.observationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "observedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ObservationTimestamp",
-            "rid": "ri.FrameObservation.observationTimestamp",
+            "displayName": "ObservedAt",
+            "rid": "ri.FrameObservation.observedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observedTechnique": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ObservedTechnique",
-            "rid": "ri.FrameObservation.observedTechnique",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FrameObservation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "topicClusterId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TopicClusterId",
-            "rid": "ri.FrameObservation.topicClusterId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FrameObservation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1155,14 +1276,14 @@
         },
         "rid": "ri.FrameObservation",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "observationId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "GovernorPhase": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1171,12 +1292,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentCluster",
-          "cardinality": "ONE",
-          "displayName": "parentCluster",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TopicCluster.governed-phase.GovernorPhase",
-          "objectTypeApiName": "TopicCluster",
+          "apiName": "gatedPublications",
+          "cardinality": "MANY",
+          "displayName": "gatedPublications",
+          "linkTypeRid": "ri.GovernorPhase.governor-phase-gates-publication.PublisherRecord",
+          "objectTypeApiName": "PublisherRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1184,7 +1304,7 @@
         "aliases": [],
         "apiName": "GovernorPhase",
         "datasources": [],
-        "description": "A lifecycle phase in the mikurabe governor pipeline, tracking the state of observation processing.",
+        "description": "A phase in the mikurabe governor lifecycle governing the transition from observation to publication.",
         "displayName": "Governor Phase",
         "icon": {
           "color": "#2D72D2",
@@ -1192,8 +1312,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "phaseId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GovernorPhase.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1218,12 +1350,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
+          "enteredAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "EntityId",
-            "rid": "ri.GovernorPhase.entityId",
+            "displayName": "EnteredAt",
+            "rid": "ri.GovernorPhase.enteredAt",
             "status": {
               "type": "active"
             },
@@ -1254,36 +1386,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPoisoned": {
+          "isCurrent": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPoisoned",
-            "rid": "ri.GovernorPhase.isPoisoned",
+            "displayName": "IsCurrent",
+            "rid": "ri.GovernorPhase.isCurrent",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "phaseCompletedTimestamp": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PhaseCompletedTimestamp",
-            "rid": "ri.GovernorPhase.phaseCompletedTimestamp",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GovernorPhase.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "phaseEnteredTimestamp": {
+          "phaseId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PhaseEnteredTimestamp",
-            "rid": "ri.GovernorPhase.phaseEnteredTimestamp",
+            "displayName": "PhaseId",
+            "rid": "ri.GovernorPhase.phaseId",
             "status": {
               "type": "active"
             },
@@ -1302,12 +1434,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "retryCount": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RetryCount",
-            "rid": "ri.GovernorPhase.retryCount",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GovernorPhase.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1341,14 +1473,14 @@
         },
         "rid": "ri.GovernorPhase",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "phaseId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "KawarabanMirror": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1357,11 +1489,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentCluster",
+          "apiName": "cluster",
           "cardinality": "ONE",
-          "displayName": "parentCluster",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TopicCluster.clustered-mirrors.KawarabanMirror",
+          "displayName": "cluster",
+          "foreignKeyPropertyApiName": "clusterId",
+          "linkTypeRid": "ri.TopicCluster.cluster-contains-mirror.KawarabanMirror",
           "objectTypeApiName": "TopicCluster",
           "status": "ACTIVE"
         }
@@ -1370,16 +1502,40 @@
         "aliases": [],
         "apiName": "KawarabanMirror",
         "datasources": [],
-        "description": "A publicly published mirror article from a kawaraban source account, grouped by mention-edge or section-route graph.",
-        "displayName": "Kawaraban Mirror Article",
+        "description": "A passive mirror of a public kawaraban article ingested from etzhayyim/com-etzhayyim-kawaraban as a comparison source.",
+        "displayName": "Kawaraban Mirror",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "mirrorId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KawarabanMirror.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "clusterId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClusterId",
+            "rid": "ri.KawarabanMirror.clusterId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1398,18 +1554,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.KawarabanMirror.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.KawarabanMirror.entityId",
             "status": {
               "type": "active"
             },
@@ -1440,60 +1584,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPubliclyAccessible": {
+          "isVerified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPubliclyAccessible",
-            "rid": "ri.KawarabanMirror.isPubliclyAccessible",
+            "displayName": "IsVerified",
+            "rid": "ri.KawarabanMirror.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationTimestamp": {
+          "mirrorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MirrorId",
+            "rid": "ri.KawarabanMirror.mirrorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "mirrorUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MirrorUrl",
+            "rid": "ri.KawarabanMirror.mirrorUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "mirroredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PublicationTimestamp",
-            "rid": "ri.KawarabanMirror.publicationTimestamp",
+            "displayName": "MirroredAt",
+            "rid": "ri.KawarabanMirror.mirroredAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sectionRoute": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SectionRoute",
-            "rid": "ri.KawarabanMirror.sectionRoute",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KawarabanMirror.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceAccountDid": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceAccountDid",
-            "rid": "ri.KawarabanMirror.sourceAccountDid",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KawarabanMirror.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "topicClusterId": {
+          "sourceDid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TopicClusterId",
-            "rid": "ri.KawarabanMirror.topicClusterId",
+            "displayName": "SourceDid",
+            "rid": "ri.KawarabanMirror.sourceDid",
             "status": {
               "type": "active"
             },
@@ -1527,14 +1695,14 @@
         },
         "rid": "ri.KawarabanMirror",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "mirrorId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "KouhouBriefing": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1543,11 +1711,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentCluster",
+          "apiName": "cluster",
           "cardinality": "ONE",
-          "displayName": "parentCluster",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TopicCluster.clustered-briefings.KouhouBriefing",
+          "displayName": "cluster",
+          "foreignKeyPropertyApiName": "clusterId",
+          "linkTypeRid": "ri.TopicCluster.cluster-contains-briefing.KouhouBriefing",
           "objectTypeApiName": "TopicCluster",
           "status": "ACTIVE"
         }
@@ -1556,7 +1724,7 @@
         "aliases": [],
         "apiName": "KouhouBriefing",
         "datasources": [],
-        "description": "A briefing document issued by a public-information actor regarding an official announcement.",
+        "description": "An official government briefing ingested as a comparison source for narrative-framing observation.",
         "displayName": "Kouhou Briefing",
         "icon": {
           "color": "#2D72D2",
@@ -1564,26 +1732,50 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "briefingId",
         "properties": {
-          "announcementRef": {
+          "briefingId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AnnouncementRef",
-            "rid": "ri.KouhouBriefing.announcementRef",
+            "displayName": "BriefingId",
+            "rid": "ri.KouhouBriefing.briefingId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "briefingTimestamp": {
+          "briefingText": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "BriefingTimestamp",
-            "rid": "ri.KouhouBriefing.briefingTimestamp",
+            "displayName": "BriefingText",
+            "rid": "ri.KouhouBriefing.briefingText",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KouhouBriefing.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "clusterId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClusterId",
+            "rid": "ri.KouhouBriefing.clusterId",
             "status": {
               "type": "active"
             },
@@ -1614,36 +1806,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.KouhouBriefing.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.KouhouBriefing.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "framingTechniqueCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FramingTechniqueCount",
-            "rid": "ri.KouhouBriefing.framingTechniqueCount",
             "status": {
               "type": "active"
             },
@@ -1662,24 +1830,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issuingActorDid": {
+          "ingestedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "IssuingActorDid",
-            "rid": "ri.KouhouBriefing.issuingActorDid",
+            "displayName": "IngestedAt",
+            "rid": "ri.KouhouBriefing.ingestedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "topicClusterId": {
+          "isIngested": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsIngested",
+            "rid": "ri.KouhouBriefing.isIngested",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "issuingAgency": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TopicClusterId",
-            "rid": "ri.KouhouBriefing.topicClusterId",
+            "displayName": "IssuingAgency",
+            "rid": "ri.KouhouBriefing.issuingAgency",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KouhouBriefing.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KouhouBriefing.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1713,14 +1917,14 @@
         },
         "rid": "ri.KouhouBriefing",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "briefingId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "PublisherRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1732,9 +1936,18 @@
           "apiName": "sourceObservation",
           "cardinality": "ONE",
           "displayName": "sourceObservation",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FrameObservation.published-as-record.PublisherRecord",
+          "foreignKeyPropertyApiName": "observationId",
+          "linkTypeRid": "ri.FrameObservation.observation-published-via.PublisherRecord",
           "objectTypeApiName": "FrameObservation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governingPhase",
+          "cardinality": "ONE",
+          "displayName": "governingPhase",
+          "foreignKeyPropertyApiName": "phaseId",
+          "linkTypeRid": "ri.GovernorPhase.governor-phase-gates-publication.PublisherRecord",
+          "objectTypeApiName": "GovernorPhase",
           "status": "ACTIVE"
         }
       ],
@@ -1742,7 +1955,7 @@
         "aliases": [],
         "apiName": "PublisherRecord",
         "datasources": [],
-        "description": "A record of a published frame observation sent to the app-aozora collection.",
+        "description": "A record of a publication event to app-aozora collection com.etzhayyim.apps.mikurabe.frameObservation.",
         "displayName": "Publisher Record",
         "icon": {
           "color": "#2D72D2",
@@ -1750,14 +1963,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "publicationId",
         "properties": {
-          "actorDid": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorDid",
-            "rid": "ri.PublisherRecord.actorDid",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublisherRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1782,18 +1995,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.PublisherRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.PublisherRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1836,24 +2037,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publishStatus": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublishStatus",
-            "rid": "ri.PublisherRecord.publishStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublisherRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publishTimestamp": {
+          "phaseId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PhaseId",
+            "rid": "ri.PublisherRecord.phaseId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationId",
+            "rid": "ri.PublisherRecord.publicationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationStatus",
+            "rid": "ri.PublisherRecord.publicationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publishedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PublishTimestamp",
-            "rid": "ri.PublisherRecord.publishTimestamp",
+            "displayName": "PublishedAt",
+            "rid": "ri.PublisherRecord.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublisherRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1899,14 +2148,14 @@
         },
         "rid": "ri.PublisherRecord",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "publicationId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TopicCluster": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1915,36 +2164,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "clusteredMirrors",
+          "apiName": "mirrors",
           "cardinality": "MANY",
-          "displayName": "clusteredMirrors",
-          "linkTypeRid": "ri.TopicCluster.clustered-mirrors.KawarabanMirror",
+          "displayName": "mirrors",
+          "linkTypeRid": "ri.TopicCluster.cluster-contains-mirror.KawarabanMirror",
           "objectTypeApiName": "KawarabanMirror",
           "status": "ACTIVE"
         },
         {
-          "apiName": "clusteredBriefings",
+          "apiName": "briefings",
           "cardinality": "MANY",
-          "displayName": "clusteredBriefings",
-          "linkTypeRid": "ri.TopicCluster.clustered-briefings.KouhouBriefing",
+          "displayName": "briefings",
+          "linkTypeRid": "ri.TopicCluster.cluster-contains-briefing.KouhouBriefing",
           "objectTypeApiName": "KouhouBriefing",
           "status": "ACTIVE"
         },
         {
-          "apiName": "parentCluster",
+          "apiName": "sourceCluster",
           "cardinality": "ONE",
-          "displayName": "parentCluster",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FrameObservation.observed-in-cluster.TopicCluster",
+          "displayName": "sourceCluster",
+          "foreignKeyPropertyApiName": "observationId",
+          "linkTypeRid": "ri.FrameObservation.observation-derived-from-cluster.TopicCluster",
           "objectTypeApiName": "FrameObservation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "governedPhases",
-          "cardinality": "MANY",
-          "displayName": "governedPhases",
-          "linkTypeRid": "ri.TopicCluster.governed-phase.GovernorPhase",
-          "objectTypeApiName": "GovernorPhase",
           "status": "ACTIVE"
         }
       ],
@@ -1952,7 +2193,7 @@
         "aliases": [],
         "apiName": "TopicCluster",
         "datasources": [],
-        "description": "A grouping of related kawaraban mirrors or kouhou briefings on the same public topic or official announcement.",
+        "description": "A group of N already-public kawaraban mirror articles or kouhou briefings on the same official announcement, grouped by mention-edge or section-route graph.",
         "displayName": "Topic Cluster",
         "icon": {
           "color": "#2D72D2",
@@ -1960,8 +2201,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "clusterId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TopicCluster.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "clusterId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClusterId",
+            "rid": "ri.TopicCluster.clusterId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "clusterLabel": {
             "dataType": {
               "type": "string"
@@ -1998,36 +2263,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.TopicCluster.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.TopicCluster.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "firstObservationTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "FirstObservationTimestamp",
-            "rid": "ri.TopicCluster.firstObservationTimestamp",
             "status": {
               "type": "active"
             },
@@ -2058,12 +2299,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastObservationTimestamp": {
+          "observationId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastObservationTimestamp",
-            "rid": "ri.TopicCluster.lastObservationTimestamp",
+            "displayName": "ObservationId",
+            "rid": "ri.TopicCluster.observationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TopicCluster.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TopicCluster.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2109,57 +2374,179 @@
         },
         "rid": "ri.TopicCluster",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "clusterId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "mikurabeNarrativeFramingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "mikurabeNarrativeFramingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.mikurabe-narrative-framing-to-repository-anchor.FrameObservation",
+          "objectTypeApiName": "FrameObservation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "mikurabeNarrativeFramingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "mikurabeNarrativeFramingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.mikurabe-narrative-framing-to-canonical-parent.FrameObservation",
+          "objectTypeApiName": "FrameObservation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppMikurabe",
-    "description": "Governed ontology for observing how public narrative topics are framed differently across source accounts, producing citation-grounded technique observations without standing opinions.",
+    "description": "Governed ontology for observing how public information sources frame the same topic differently, producing citation-grounded technique observations without standing opinions.",
     "displayName": "Mikurabe Comparative Narrative-Framing Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-mikurabe-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

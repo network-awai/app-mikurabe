@@ -4,7 +4,6 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KawarabanMirror } from './KawarabanMirror.js';
 import type { KouhouBriefing } from './KouhouBriefing.js';
 import type { FrameObservation } from './FrameObservation.js';
-import type { GovernorPhase } from './GovernorPhase.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,27 +19,40 @@ import type {
 
 export namespace TopicCluster {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'clusterId'
     | 'clusterLabel'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'firstObservationTimestamp'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastObservationTimestamp'
+    | 'observationId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly clusteredBriefings: KouhouBriefing.ObjectSet;
-    readonly clusteredMirrors: KawarabanMirror.ObjectSet;
-    readonly governedPhases: GovernorPhase.ObjectSet;
-    readonly parentCluster: $SingleLinkAccessor<FrameObservation>;
+    readonly briefings: KouhouBriefing.ObjectSet;
+    readonly mirrors: KawarabanMirror.ObjectSet;
+    readonly sourceCluster: $SingleLinkAccessor<FrameObservation>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClusterId'
+     */
+    readonly clusterId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -62,21 +74,9 @@ export namespace TopicCluster {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FirstObservationTimestamp'
-     */
-    readonly firstObservationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +92,21 @@ export namespace TopicCluster {
     /**
      *   property status: active
      *
-     *   display name: 'LastObservationTimestamp'
+     *   display name: 'ObservationId'
      */
-    readonly lastObservationTimestamp: $PropType['timestamp'] | undefined;
+    readonly observationId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,16 +146,16 @@ export interface TopicCluster extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TopicCluster';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'clusterId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TopicCluster.ObjectSet;
     props: TopicCluster.Props;
     linksType: TopicCluster.Links;
     strictProps: TopicCluster.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'clusterId';
     apiName: 'TopicCluster';
-    description: 'A grouping of related kawaraban mirrors or kouhou briefings on the same public topic or official announcement.';
+    description: 'A group of N already-public kawaraban mirror articles or kouhou briefings on the same official announcement, grouped by mention-edge or section-route graph.';
     displayName: 'Topic Cluster';
     icon: {
       type: 'blueprint';
@@ -152,21 +164,32 @@ export interface TopicCluster extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      clusteredBriefings: $ObjectMetadata.Link<KouhouBriefing, true>;
-      clusteredMirrors: $ObjectMetadata.Link<KawarabanMirror, true>;
-      governedPhases: $ObjectMetadata.Link<GovernorPhase, true>;
-      parentCluster: $ObjectMetadata.Link<FrameObservation, false>;
+      briefings: $ObjectMetadata.Link<KouhouBriefing, true>;
+      mirrors: $ObjectMetadata.Link<KawarabanMirror, true>;
+      sourceCluster: $ObjectMetadata.Link<FrameObservation, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'clusterId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClusterId'
+       */
+      clusterId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,21 +211,9 @@ export interface TopicCluster extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FirstObservationTimestamp'
-       */
-      firstObservationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +229,21 @@ export interface TopicCluster extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastObservationTimestamp'
+       *   display name: 'ObservationId'
        */
-      lastObservationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      observationId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -242,7 +265,7 @@ export interface TopicCluster extends $ObjectTypeDefinition {
     };
     rid: 'ri.TopicCluster';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'clusterId';
     type: 'object';
     visibility: undefined;
   };
@@ -252,7 +275,7 @@ export const TopicCluster = {
   type: 'object',
   apiName: 'TopicCluster',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'clusterId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TopicCluster',

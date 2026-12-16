@@ -17,24 +17,39 @@ import type {
 
 export namespace KawarabanMirror {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'clusterId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPubliclyAccessible'
-    | 'publicationTimestamp'
-    | 'sectionRoute'
-    | 'sourceAccountDid'
-    | 'topicClusterId'
+    | 'isVerified'
+    | 'mirroredAt'
+    | 'mirrorId'
+    | 'mirrorUrl'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceDid'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentCluster: $SingleLinkAccessor<TopicCluster>;
+    readonly cluster: $SingleLinkAccessor<TopicCluster>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClusterId'
+     */
+    readonly clusterId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,12 +65,6 @@ export namespace KawarabanMirror {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -68,33 +77,45 @@ export namespace KawarabanMirror {
     /**
      *   property status: active
      *
-     *   display name: 'IsPubliclyAccessible'
+     *   display name: 'IsVerified'
      */
-    readonly isPubliclyAccessible: $PropType['boolean'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationTimestamp'
+     *   display name: 'MirroredAt'
      */
-    readonly publicationTimestamp: $PropType['timestamp'] | undefined;
+    readonly mirroredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SectionRoute'
+     *   display name: 'MirrorId'
      */
-    readonly sectionRoute: $PropType['string'] | undefined;
+    readonly mirrorId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SourceAccountDid'
+     *   display name: 'MirrorUrl'
      */
-    readonly sourceAccountDid: $PropType['string'] | undefined;
+    readonly mirrorUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TopicClusterId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly topicClusterId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceDid'
+     */
+    readonly sourceDid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,17 +149,17 @@ export interface KawarabanMirror extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'KawarabanMirror';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'mirrorId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: KawarabanMirror.ObjectSet;
     props: KawarabanMirror.Props;
     linksType: KawarabanMirror.Links;
     strictProps: KawarabanMirror.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'mirrorId';
     apiName: 'KawarabanMirror';
-    description: 'A publicly published mirror article from a kawaraban source account, grouped by mention-edge or section-route graph.';
-    displayName: 'Kawaraban Mirror Article';
+    description: 'A passive mirror of a public kawaraban article ingested from etzhayyim/com-etzhayyim-kawaraban as a comparison source.';
+    displayName: 'Kawaraban Mirror';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +167,30 @@ export interface KawarabanMirror extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentCluster: $ObjectMetadata.Link<TopicCluster, false>;
+      cluster: $ObjectMetadata.Link<TopicCluster, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'mirrorId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClusterId'
+       */
+      clusterId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,12 +206,6 @@ export interface KawarabanMirror extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -191,33 +218,45 @@ export interface KawarabanMirror extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPubliclyAccessible'
+       *   display name: 'IsVerified'
        */
-      isPubliclyAccessible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationTimestamp'
+       *   display name: 'MirroredAt'
        */
-      publicationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mirroredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectionRoute'
+       *   display name: 'MirrorId'
        */
-      sectionRoute: $PropertyDef<'string', 'nullable', 'single'>;
+      mirrorId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceAccountDid'
+       *   display name: 'MirrorUrl'
        */
-      sourceAccountDid: $PropertyDef<'string', 'nullable', 'single'>;
+      mirrorUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TopicClusterId'
+       *   display name: 'OntologyVerificationState'
        */
-      topicClusterId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceDid'
+       */
+      sourceDid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface KawarabanMirror extends $ObjectTypeDefinition {
     };
     rid: 'ri.KawarabanMirror';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'mirrorId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const KawarabanMirror = {
   type: 'object',
   apiName: 'KawarabanMirror',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'mirrorId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.KawarabanMirror',
